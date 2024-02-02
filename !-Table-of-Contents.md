@@ -6,3 +6,4 @@
 5. **[Settings](https://github.com/JA338/405Wiki/wiki/Settings)**
 6. **[JSON Serializer](https://github.com/JA338/405Wiki/wiki/JSON-Serializer)**
 7. **[Triggers](https://github.com/JA338/405Wiki/wiki/Triggers)**
+8. **[Device](https://github.com/JA338/405Wiki/wiki/Device)**
