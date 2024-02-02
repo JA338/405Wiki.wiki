@@ -46,3 +46,35 @@ public class Group : BaseClass
 
 ***
 
+**Sample code for frontend of groups structure**
+* The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
+```
+    <h3>Group Details</h3>
+    @if (Model != null && Model.MyGroup != null)
+    {
+        <p>Group Name: @Model.MyGroup.Name</p>
+
+        <h4>Sensors</h4>
+        @foreach (var sensor in Model.MyGroup.Sensors)
+        {
+            <p>@sensor.Name</p>
+        }
+
+        <h4>Controllers</h4>
+        @foreach (var controller in Model.MyGroup.Controllers)
+        {
+            <p>@controller.Name</p>
+        }
+
+        <h4>Notifications</h4>
+        @foreach (var notification in Model.MyGroup.Notifications)
+        {
+            <p>@notification.Name</p>
+        }
+    }
+    else
+    {
+        <p>Group information not available.</p>
+    }
+</body>
+```
