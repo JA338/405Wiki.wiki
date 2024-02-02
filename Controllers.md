@@ -1,3 +1,3 @@
 ### Controllers ###
 
-The controllers page also got updated to allow multiple user inputs and adding more rows for each input. No saving function was completed for this page either.
+The controllers page displays all of the controllers the user has connected to the software. A user is able to setup a controller with it begin given a id number, 
