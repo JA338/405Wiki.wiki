@@ -7,6 +7,7 @@
 * Currently, a group is defined by it's custom name, sensors, controllers, and attached notification systems. The GUI/page has a place for modifying the group name, but it does not function currently/breaks.
 
 **Sample code for backend of groups structure**
+* Group information/settings are handled via setter methods, and includes information such as IDs and local objects for the group.
 ```
 public class Group : BaseClass
 {
