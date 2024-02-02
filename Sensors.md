@@ -26,6 +26,8 @@ The sensors page is designed to allow a user to type in a sensor name, sensor ty
 
 Graphs currently display random data. Once Sensor data is being inputted and saved, over a period of time, graphs will use data from that period for the graphs rather than the present data. 
 
+Much of the charts actually function rather simply using more built in options than I(Christian) originally thought possible.
+
 Included presently is,
    - Bar chart
 
