@@ -1,5 +1,6 @@
 ### Settings ### 
-
+   - Further development necessary.
+     * Light/Dark theme /|\ Complete
 ```
 <!DOCTYPE html>
 <html lang="en">
