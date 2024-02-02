@@ -21,6 +21,33 @@ The sensors page is designed to allow a user to type in a sensor name, sensor ty
             <button onclick="addRow(sensorname,groupname);" type="button">Submit</button>
         </form>
 ``` 
+The table itself, along with the script that allows it to stack the user input onto the table were created using the code block
+
+```
+       <hr />
+        <table id="senTable"  bgcolor="black">
+                <tr bgcolor="grey">
+                    <th>Sensor Name</th>
+                    <th>Group Number</th>
+                </tr>
+            <tr bgcolor="lightgrey" align="center"> 
+            </tr>
+        </table>
+        <script>
+            @* This function changes the default values in the table to what the user inputs*@
+            function addRow(sensor, group) {
+                let sensorname = sensor.value;
+                let groupname = group.value;
+                var table = document.getElementById("senTable");
+                var row = table.insertRow(1);
+                row.style.backgroundColor = "#D3D3D3"
+                var cell1 = row.insertCell(0);
+                var cell2 = row.insertCell(1);
+                cell1.innerHTML = sensorname;
+                cell2.innerHTML = groupname;
+            }
+        </script>
+```
 
 (Presently...)
 
