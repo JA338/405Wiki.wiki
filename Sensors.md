@@ -1,6 +1,26 @@
 ### Sensors ### 
 
-The sensor table allows to put up however many rows for their sensors. The saving function for the sensors was unfortunately not figured out before this sprint was over. 
+The sensors page is designed to allow a user to type in a sensor name, sensor type, and group names if the sensor is a part of a group. The basic layout for the page is formed by this code block
+
+```
+<head>
+        <title>Sensors</title>
+    </head>
+    <body>
+        <h1 id="titlename">Configure Sensors:</h1>
+        <hr />
+        <form action="/Sensors.cshtml.cs" method ="get">
+            <label>
+                Sensor name:
+            </label>
+            @* This takes in the user input for storing*@
+            <input type="text" id="sensorname"/>
+            <label> Group name: </label>
+            <input type="text" id="groupname"/>
+            <label> Sensor type: </label>
+            <button onclick="addRow(sensorname,groupname);" type="button">Submit</button>
+        </form>
+``` 
 
 (Presently...)
 
