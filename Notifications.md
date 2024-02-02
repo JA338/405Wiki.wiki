@@ -1,5 +1,62 @@
 ### Notifications ### 
+***
 
 **Legal Requirements:**
 * Because of how easily abusable code to SMS systems are, we had to legally register our group through the A2P 10DLC process to have access to a 10-digit phone number in the US for use in our notification system. 
 
+***
+
+**Sample code demonstrating basic messaging API**
+* Account id and authorization token are taken from your twilio account
+* Twilio’s rest api is required to be installed through scoop, which requires a special installation procedure.
+* The message is fed into the client’s messageResource object, taking the body of the message, along with the sender and receiver.
+* **Note**: receiver has to be registered/confirmed within the Twilio developer console before they can start receiving automated messages.
+
+```
+static void Main(string[] args)
+    {
+        // Find your Account SID and Auth Token at twilio.com/console
+        // and set the environment variables. See http://twil.io/secure
+        string accountSid = Environment.GetEnvironmentVariable("TWILIO_ACCOUNT_SID");
+        string authToken = Environment.GetEnvironmentVariable("TWILIO_AUTH_TOKEN");
+
+        TwilioClient.Init(accountSid, authToken);
+
+        var message = MessageResource.Create(
+            body: "Join Earth's mightiest heroes. Like Kevin Bacon.",
+            from: new Twilio.Types.PhoneNumber("+15017122661"),
+            to: new Twilio.Types.PhoneNumber("+15558675310")
+        );
+
+        Console.WriteLine(message.Sid);
+    }
+```
+
+***
+
+
+**Code block for sending a given message to a specified user via some input string** 
+* Takes the given input alert string, target phone number, and display name as parameters
+* Throws a generic error exception upon failure
+```
+public void ReceiveAlert(string alertType, string toPhoneNumber, string friendlyName)
+{
+    try
+    {
+        // Set error code and message based on the received alert
+        ErrorCode = 1; // 1 indicates an error
+        ErrorMessage = errorMessages.ContainsKey(alertType) ? errorMessages[alertType] : "Unknown alert type.";
+
+        // Send notification or take appropriate actions
+        SendMessage(ErrorMessage, toPhoneNumber);
+    }
+    catch (Exception ex)
+    {
+        // Set a generic error code 
+        ErrorCode = -1;
+        ErrorMessage = "An unexpected error occurred";
+
+        Console.WriteLine($"Error: {ex.Message}");
+    }
+}
+```
