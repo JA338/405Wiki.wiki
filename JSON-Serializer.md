@@ -2,7 +2,8 @@
 
 ## File Parser / Editor ##
 
-`public static void ParseAndReplace(string filePath, string[] parse, string[] replace)
+```
+public static void ParseAndReplace(string filePath, string[] parse, string[] replace)
 {
     try
     {
@@ -36,4 +37,4 @@
         Console.WriteLine($"Error: {e.Message}");
     }
 }
-`
+```
