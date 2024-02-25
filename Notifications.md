@@ -62,8 +62,10 @@ public void ReceiveAlert(string alertType, string toPhoneNumber, string friendly
 ```
 
 ***
-
 **User Class & Control Methods**
+* The User class is defined as a subclass to the Notification class, taking a 10 digit phone number and user name as input strings. 
+* The AddUser method checks to see if a user already exists within the system before giving them a default recognizable name and allowing them to recieve notifications.
+
 ```
 // Define a User class to store user information
 public class User
