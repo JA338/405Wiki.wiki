@@ -60,3 +60,30 @@ public void ReceiveAlert(string alertType, string toPhoneNumber, string friendly
     }
 }
 ```
+
+***
+
+**User Class & Control Methods**
+```
+public void AddUser(string phoneNumber, string friendlyName)
+{
+    // Check if the user already exists
+    var existingUser = Users.FirstOrDefault(u => u.PhoneNumber == phoneNumber);
+
+    if (existingUser == null)
+    {
+        // If the user doesn't exist, add them to the list
+        Users.Add(new User
+        {
+            PhoneNumber = phoneNumber,
+            FriendlyName = friendlyName
+        });
+
+        Console.WriteLine($"Added new user: {friendlyName} - {phoneNumber}");
+    }
+    else
+    {
+        Console.WriteLine($"User already exists: {existingUser.FriendlyName} - {existingUser.PhoneNumber}");
+    }
+}
+```
