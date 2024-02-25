@@ -1,6 +1,7 @@
 ### JSON Serializer ### 
 
 ## File Parser / Editor ##
+* Integrated into the JsonSeralizer, the ParseAndReplace method takes an input of a given file path, a list of strings which the parser should parse the input file and look for, then a list of strings which those parsed values should be replaced with; I.E: wifi SSID, password, and websiteu URL.
 
 ```
 public static void ParseAndReplace(string filePath, string[] parse, string[] replace)
