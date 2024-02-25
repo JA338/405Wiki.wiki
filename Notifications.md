@@ -93,3 +93,32 @@ public void AddUser(string phoneNumber, string friendlyName)
     }
 }
 ```
+
+***
+
+**Customized Methods for Sending Messages to Verified/Unverified Users**
+```
+public void SendMessage(string inputMsg, string toPhoneNumber)
+{
+    // Check if the phone number is registered
+    var user = Users.FirstOrDefault(u => u.PhoneNumber == toPhoneNumber);
+
+    // If the user is not registered, add them with a default friendly name
+    if (user == null)
+    {
+        AddUser(toPhoneNumber, "DefaultFriendlyName");
+    }
+
+    // Initialize Twilio client
+    TwilioClient.Init(accountSid, authToken);
+
+    // Create and send message
+    var twilioMessage = MessageResource.Create(
+        body: inputMsg,
+        from: new Twilio.Types.PhoneNumber("+1XXXXXXXXXX"),
+        to: new Twilio.Types.PhoneNumber(toPhoneNumber)
+    );
+
+    Console.WriteLine($"Message SID: {twilioMessage.Sid}");
+}
+```
