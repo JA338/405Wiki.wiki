@@ -65,6 +65,12 @@ public void ReceiveAlert(string alertType, string toPhoneNumber, string friendly
 
 **User Class & Control Methods**
 ```
+// Define a User class to store user information
+public class User
+{
+    public string PhoneNumber { get; set; }
+    public string FriendlyName { get; set; }
+}
 public void AddUser(string phoneNumber, string friendlyName)
 {
     // Check if the user already exists
