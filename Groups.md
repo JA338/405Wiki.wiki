@@ -60,33 +60,158 @@ public static Group CreateGroup(string name)
 
 **Sample code for frontend of groups structure**
 * The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
+* The interface includes two buttons and two drop-down menus, associated with creating a new group, adding a specific device type via a dropdown menu, adding a specific *literal* device within the network to the group, and actually confirming assigning that device to the group via the second button input.
+* **NOTE: Currently, directory issues cause problems with displaying group information on the webpage itself, but the interface and Serializer backend work and do save the group information to file **
 ```
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Monitoring System</title>
+
+    <style>
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #45a049;
+            }
+
+        hr {
+            border: 1px solid #ddd;
+            margin: 20px 0;
+        }
+
+        h3 {
+            color: #333;
+        }
+
+        p {
+            margin-bottom: 8px;
+        }
+
+        h4 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <form method="post">
+        <h2>Group Information</h2>
+        <label for="newGroupName">New Group Name:</label>
+        <input type="text" id="newGroupName" name="newGroupName">
+        <button type="submit" name="command" value="create">Create New Group</button>
+    </form>
+
+    <hr />
+
     <h3>Group Details</h3>
     @if (Model != null && Model.MyGroup != null)
     {
-        <p>Group Name: @Model.MyGroup.Name</p>
+        <div>
+            <p><strong>Group Name:</strong> @Model.MyGroup.Name</p>
 
-        <h4>Sensors</h4>
-        @foreach (var sensor in Model.MyGroup.Sensors)
-        {
-            <p>@sensor.Name</p>
-        }
+            <h4>Sensors</h4>
+            @if (Model.MyGroup.Sensors != null)
+            {
+                foreach (var sensor in Model.MyGroup.Sensors)
+                {
+                    <p>@sensor.Name</p>
+                }
+            }
+            else
+            {
+                <p>No sensors available.</p>
+            }
 
-        <h4>Controllers</h4>
-        @foreach (var controller in Model.MyGroup.Controllers)
-        {
-            <p>@controller.Name</p>
-        }
+            <h4>Controllers</h4>
+            @if (Model.MyGroup.Controllers != null)
+            {
+                foreach (var controller in Model.MyGroup.Controllers)
+                {
+                    <p>@controller.Name</p>
+                }
+            }
+            else
+            {
+                <p>No controllers available.</p>
+            }
 
-        <h4>Notifications</h4>
-        @foreach (var notification in Model.MyGroup.Notifications)
-        {
-            <p>@notification.Name</p>
-        }
+            <h4>Notifications</h4>
+            @if (Model.MyGroup.Notifications != null)
+            {
+                foreach (var notification in Model.MyGroup.Notifications)
+                {
+                    <p>@notification.Name</p>
+                }
+            }
+            else
+            {
+                <p>No notifications available.</p>
+            }
+
+            <h4>Triggers</h4>
+            @if (Model.MyGroup.Triggers != null)
+            {
+                foreach (var trigger in Model.MyGroup.Triggers)
+                {
+                    <p>@trigger.Name</p>
+                }
+            }
+            else
+            {
+                <p>No triggers available.</p>
+            }
+        </div>
+
+        <form method="post">
+            <h4>Add Items to Group</h4>
+            <label for="objectType">Select Object Type:</label>
+            <select id="objectType" name="objectType">
+                <option value="Sensor">Sensor</option>
+                <option value="Controller">Controller</option>
+                <option value="Notification">Notification</option>
+            </select>
+            <label for="objectId">Select Object:</label>
+            <select id="objectId" name="objectId">
+                <!-- Populate with available objects -->
+            </select>
+            <button type="submit" name="command" value="add">Add to Group</button>
+        </form>
     }
     else
     {
         <p>Group information not available.</p>
     }
 </body>
+</html>
 ```
