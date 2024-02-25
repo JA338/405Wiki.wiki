@@ -7,42 +7,53 @@
 * Currently, a group is defined by it's custom name, sensors, controllers, and attached notification systems. The GUI/page has a place for modifying the group name, but it does not function currently/breaks.
 
 **Sample code for backend of groups structure**
-* Group information/settings are handled via setter methods, and includes information such as IDs and local objects for the group.
+* Group class generates a new unique ID for the given group, checks against the list of registered devices within the system, then assigns those devices internally to the group.
+* The group class then generates a set of empty lists of given types Notification, Sensors, Triggers, and Controllers. It then calls the loadGroups() method from the JsonSerializer to deserialize the saved file identifiable by the Group's unique ID. 
 ```
-public class Group : BaseClass
+public Group()
+{ }
+
+// default constructor to get name and generate ID
+public Group(string name)
 {
-    // Properties
-    public string Name { get; set; }
-    public List<Sensors> Sensors { get; set; }
-    public List<Controllers> Controllers { get; set; }
-    public List<Notifications> Notifications { get; set; }
-
-    // list of groups
-    public static List<Group> groups = null;
-
-    // a list of ids for this group
-    public List<String> IDs { get; set; }
-    // a list of objects for quick access
-    public List<Object> Objects { get; set; }
-
-    // Constructor for a basic group 
-    public Group(string name)
+    // save the name
+    this.Name = name;
+    // generate an id
+    this.ID = "Group-" + Guid.NewGuid().ToString();
+    // make sure its unique
+    bool found = false;
+    do
     {
-        Name = name;
-        Sensors = new List<Sensors>();
-        Controllers = new List<Controllers>();
-        Notifications = new List<Notifications>();
-    }
+        // loop through all of the devices
+        foreach (var x in Group.Groups)
+        {
+            // check if they match
+            if (x.ID == this.ID)
+            {
+                found = false;
+            }
+        }
+    } while (found);
+    // add to the list of devices
+    Group.Groups.Add(this);
+    // save 
+    this.Save();
 
-    // Methods to manage devices in the group
-    public void AddSensor(Sensors sensor) => Sensors.Add(sensor);
-    public void RemoveSensor(Sensors sensor) => Sensors.Remove(sensor);
+    // init the lists
+    Sensors = new List<Sensor>();
+    Controllers = new List<Controller>();
+    Notifications = new List<Notification>();
+    Triggers = new List<Trigger>();
 
-    public void AddController(Controllers controller) => Controllers.Add(controller);
-    public void RemoveController(Controllers controller) => Controllers.Remove(controller);
-
-    public void AddNotification(Notifications notification) => Notifications.Add(notification);
-    public void RemoveNotification(Notifications notification) => Notifications.Remove(notification);
+    LoadGroups();
+}
+// Static method to create a new group
+public static Group CreateGroup(string name)
+{
+    var group = new Group(name);
+    Groups.Add(group);
+    return group;
+}
 ```
 
 ***
