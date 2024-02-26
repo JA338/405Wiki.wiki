@@ -39,3 +39,8 @@ public static void ParseAndReplace(string filePath, string[] parse, string[] rep
     }
 }
 ```
+### load function ###
+A function for loading all of the object files. Called at the first OnGet() call of the index page
+
+### Save function ###
+a function for all child classes to use to save to a file. Takes no inputs just saves to the folder with the same name as the object it is called from. The name of the file is the ID of the object
