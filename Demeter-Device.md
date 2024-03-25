@@ -1,4 +1,4 @@
-### **Demeter Device** ###
+# **Demeter Device** #
 
 ## Hardware Pieces ##
 * Arduino D1 Mini
