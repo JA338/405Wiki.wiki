@@ -2,9 +2,17 @@
 
 ## Hardware Pieces ##
 * Arduino D1 Mini
+![d1_mini_v4 0 0_5_16x9](https://github.com/JA338/405Wiki/assets/80926242/b91112a4-5458-4795-8fd5-14cb04e62a32)
+
 * DHT11 Temperature/Humidity Sensor
+![DHT11-Sensor](https://github.com/JA338/405Wiki/assets/80926242/8c3ff4b9-c545-4c83-b1bf-72f4ee3e7d89)
+
 * BH1750 Light Sensor Diode
+![BH1750 jpg](https://github.com/JA338/405Wiki/assets/80926242/8996f5cf-480b-4b15-8e19-a10f82583c4f)
+
 * Capacitive Moisture Sensor
+![modifiedsoilprobe_readytodeploy](https://github.com/JA338/405Wiki/assets/80926242/094721be-60e2-4f86-90c7-ef3f95a0255e)
+
 
 ## Driver Software ##
 * Sample Arduino code for operating the DHT11 and Capacitive Moisture Sensors on the same system
@@ -88,6 +96,5 @@ void loop() {
 
 }
 ```
-![d1_mini_v4 0 0_5_16x9](https://github.com/JA338/405Wiki/assets/80926242/b91112a4-5458-4795-8fd5-14cb04e62a32)
 
 
