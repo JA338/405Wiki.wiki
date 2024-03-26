@@ -129,3 +129,6 @@ public void SendMessage(string inputMsg, string toPhoneNumber)
     Console.WriteLine($"Message SID: {twilioMessage.Sid}");
 }
 ```
+### Notifications Interface ### 
+![notifications](https://github.com/JA338/405Wiki/assets/80926242/7678241e-6fe2-41a5-beb6-30fbc96becd8)
+
