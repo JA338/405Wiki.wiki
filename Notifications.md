@@ -132,3 +132,45 @@ public void SendMessage(string inputMsg, string toPhoneNumber)
 ### Notifications Interface ### 
 ![notifications](https://github.com/JA338/405Wiki/assets/80926242/7678241e-6fe2-41a5-beb6-30fbc96becd8)
 
+* Sample code for Notifications GUI
+
+```
+<body>
+    <h1>Notification System</h1>
+
+    <form method="post">
+        <h4>Add Users to Notification System</h4>
+        <label for="userName">User Name:</label>
+        <input type="text" id="userName" name="userName">
+        <label for="phoneNumber">Phone Number:</label>
+        <input type="text" id="phoneNumber" name="phoneNumber">
+        <button type="submit" name="command" value="addUser">Add User</button>
+    </form>
+
+    
+    @if (Model != null && Capstone2023.headers.Notification.Users != null)
+    {
+        <h2>Registered Users</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Phone Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Capstone2023.headers.Notification.Users)
+                {
+                    <tr>
+                        <td>@user.FriendlyName</td>
+                        <td>@user.PhoneNumber</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</body>
+</html>
+```
+
