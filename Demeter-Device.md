@@ -8,7 +8,7 @@
 
 ## Driver Software ##
 * Sample Arduino code for operating the DHT11 and Capacitive Moisture Sensors on the same system
-`
+```
 #include <ESP8266WiFi.h>
 #include <ESP8266HTTPClient.h>
 #include <BH1750.h>
@@ -87,4 +87,4 @@ void loop() {
 
 
 }
-`
+```
