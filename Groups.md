@@ -3,8 +3,7 @@
 ***
 
 * The grouping system is designed to contain all the controllers, notifications, sensors, settings, and triggers related to a given group, and make them easily manageable in terms of the IoT agriculture system.
-* Because of how black-bloxed our system is and how unfamiliar most of us are with tools such as Arduino and cshtml, the design of the grouping system is relatively basic, but allows basic UI input via a locally hosted website.
-* Currently, a group is defined by it's custom name, sensors, controllers, and attached notification systems. The GUI/page has a place for modifying the group name, but it does not function currently/breaks.
+* Currently, a group is defined by it's custom name, sensors, controllers, and attached notification systems.
 
 **Sample code for backend of groups structure**
 * Group class generates a new unique ID for the given group, checks against the list of registered devices within the system, then assigns those devices internally to the group.
@@ -61,9 +60,15 @@ public static Group CreateGroup(string name)
 **Sample code for frontend of groups structure**
 * The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
 * The interface includes two buttons and two drop-down menus, associated with creating a new group, adding a specific device type via a dropdown menu, adding a specific *literal* device within the network to the group, and actually confirming assigning that device to the group via the second button input.
-* **NOTE: Currently, directory issues cause problems with displaying group information on the webpage itself, but the interface and Serializer backend work and do save the group information to file **
 ```
-    <head>
+    @page
+@model Capstone2023.Pages.GroupsModel
+@using Capstone2023.headers
+@{
+    ViewData["Title"] = "Groups";
+}
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agricultural Monitoring System</title>
@@ -122,96 +127,90 @@ public static Group CreateGroup(string name)
         h4 {
             color: #333;
         }
+        .form-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+            .form-container > form {
+                flex: 1;
+                margin-right: 20px;
+            }
     </style>
 </head>
 <body>
-    <form method="post">
-        <h2>Group Information</h2>
-        <label for="newGroupName">New Group Name:</label>
-        <input type="text" id="newGroupName" name="newGroupName">
-        <button type="submit" name="command" value="create">Create New Group</button>
-    </form>
+    <div class="form-container">
+        <form method="post">
+            <h2>Group Information</h2>
+            <label for="newGroupName">New Group Name:</label>
+            <input type="text" id="groupName" name="groupName">
+            <button type="submit" name="command" value="create" name=>Create New Group</button>
+        </form>
+
+        <form method="post">
+            <h4>Delete Group</h4>
+            <label for="selectedGroupToDelete">Select Group to Delete:</label>
+            <select id="groupName" name="groupName">
+                @foreach (var group in Group.Groups)
+                {
+                    <option value="@group.Name">@group.Name</option>
+                }
+            </select>
+            <button type="submit" name="command" value="delete">Delete Group</button>
+        </form>
+    </div>
 
     <hr />
 
-    <h3>Group Details</h3>
-    @if (Model != null && Model.MyGroup != null)
-    {
-        <div>
-            <p><strong>Group Name:</strong> @Model.MyGroup.Name</p>
+    <form method="post">
+        <h4>Add Items to Group</h4>
+        <label for="selectedGroup">Select Group:</label>
+        <select id="groupName" name="groupName">
+            @foreach (var group in Group.Groups)
+            {
+                <option value="@group.ID">@group.Name</option>
+            }
+        </select>
+        <label for="objectType">Select Object Type:</label>
+        <select id="objectType" name="objectType">
+            <option value="Sensor">Sensor</option>
+            <option value="Controller">Controller</option>
+            <option value="Notification">Notification</option>
+        </select>
+        <label for="objectId">Select Object:</label>
+        <select id="objectId" name="objectId">
 
-            <h4>Sensors</h4>
-            @if (Model.MyGroup.Sensors != null)
-            {
-                foreach (var sensor in Model.MyGroup.Sensors)
-                {
-                    <p>@sensor.Name</p>
-                }
-            }
-            else
-            {
-                <p>No sensors available.</p>
-            }
+        </select>
+        <button type="submit" name="command" value="add">Add to Group</button>
+    </form>
 
-            <h4>Controllers</h4>
-            @if (Model.MyGroup.Controllers != null)
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Sensors</th>
+                <th>Controllers</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var group in Group.Groups)
             {
-                foreach (var controller in Model.MyGroup.Controllers)
-                {
-                    <p>@controller.Name</p>
-                }
+                <tr>
+                    <td>@group.Name</td>
+                    <td>@group.ID</td>
+                    <td>
+                        <!-- Display sensors -->
+                    </td>
+                    <td>
+                        <!-- Display controllers -->
+                    </td>
+                </tr>
             }
-            else
-            {
-                <p>No controllers available.</p>
-            }
-
-            <h4>Notifications</h4>
-            @if (Model.MyGroup.Notifications != null)
-            {
-                foreach (var notification in Model.MyGroup.Notifications)
-                {
-                    <p>@notification.Name</p>
-                }
-            }
-            else
-            {
-                <p>No notifications available.</p>
-            }
-
-            <h4>Triggers</h4>
-            @if (Model.MyGroup.Triggers != null)
-            {
-                foreach (var trigger in Model.MyGroup.Triggers)
-                {
-                    <p>@trigger.Name</p>
-                }
-            }
-            else
-            {
-                <p>No triggers available.</p>
-            }
-        </div>
-
-        <form method="post">
-            <h4>Add Items to Group</h4>
-            <label for="objectType">Select Object Type:</label>
-            <select id="objectType" name="objectType">
-                <option value="Sensor">Sensor</option>
-                <option value="Controller">Controller</option>
-                <option value="Notification">Notification</option>
-            </select>
-            <label for="objectId">Select Object:</label>
-            <select id="objectId" name="objectId">
-                <!-- Populate with available objects -->
-            </select>
-            <button type="submit" name="command" value="add">Add to Group</button>
-        </form>
-    }
-    else
-    {
-        <p>Group information not available.</p>
-    }
+        </tbody>
+    </table>
 </body>
+
 </html>
+
 ```
