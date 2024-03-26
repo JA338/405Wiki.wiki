@@ -57,6 +57,11 @@ public static Group CreateGroup(string name)
 
 ***
 
+# Interface #
+![groupspage](https://github.com/JA338/405Wiki/assets/80926242/1688a1a3-6270-4b5b-b19c-337d8a7eb487)
+
+
+
 **Sample code for frontend of groups structure**
 * The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
 * The interface includes two buttons and two drop-down menus, associated with creating a new group, adding a specific device type via a dropdown menu, adding a specific *literal* device within the network to the group, and actually confirming assigning that device to the group via the second button input.
