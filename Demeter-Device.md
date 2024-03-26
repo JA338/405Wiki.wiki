@@ -100,5 +100,9 @@ void loop() {
 
 }
 ```
+## Circuit Diagrams for Wiring Hardware to Arduino ##
 
+![assamble_9ugUblqIQY](https://github.com/JA338/405Wiki/assets/80926242/788a93b3-2698-4d56-95d8-f59808362966)
+
+![fattah_47iJXzLSS1](https://github.com/JA338/405Wiki/assets/80926242/9503007b-6d22-4195-add0-a962a0ab306e)
 
