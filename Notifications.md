@@ -88,6 +88,9 @@ public void AddUser(string phoneNumber, string friendlyName)
         });
 
         Console.WriteLine($"Added new user: {friendlyName} - {phoneNumber}");
+        var validationRequest = ValidationRequestResource.Create(
+        friendlyName: friendlyName,
+        phoneNumber: new Twilio.Types.PhoneNumber(phoneNumber) );
     }
     else
     {
