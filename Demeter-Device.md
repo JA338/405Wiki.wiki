@@ -88,3 +88,6 @@ void loop() {
 
 }
 ```
+![d1_mini_v4 0 0_5_16x9](https://github.com/JA338/405Wiki/assets/80926242/b91112a4-5458-4795-8fd5-14cb04e62a32)
+
+
