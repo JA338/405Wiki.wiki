@@ -2,11 +2,89 @@
 
 ## Hardware Pieces ##
 * Arduino D1 Mini
-
-![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fcomponents101.com%2Fsensors%2Fdht11-temperature-sensor&psig=AOvVaw3KR9xYkdizj2fzhWTHP1xt&ust=1711580097888000&source=images&cd=vfe&opi=89978449&ved=0CBIQjRxqFwoTCIiCtfCCk4UDFQAAAAAdAAAAABAE)
-
 * DHT11 Temperature/Humidity Sensor
 * BH1750 Light Sensor Diode
 * Capacitive Moisture Sensor
 
 ## Driver Software ##
+* Sample Arduino code for operating the DHT11 and Capacitive Moisture Sensors on the same system
+`
+#include <ESP8266WiFi.h>
+#include <ESP8266HTTPClient.h>
+#include <BH1750.h>
+// Include the DHT11 library for interfacing with the sensor.
+#include <DHT11.h>
+#include <Wire.h>
+
+// Create an instance of the DHT11 class.
+// - For Arduino: Connect the sensor to Digital I/O Pin 2.
+DHT11 dht11(2);
+const int dry = 1000; // value for dry sensor
+const int wet = 0; // value for wet sensor
+unsigned long previous_time = 0;
+
+void setup() {
+  // Initialize serial communication to allow debugging and data readout.
+  // Using a baud rate of 9600 bps.
+  Serial.begin(9600);
+  
+  // Uncomment the line below to set a custom delay between sensor readings (in milliseconds).
+  dht11.setDelay(500); // Set this to the desired delay. Default is 500ms.
+  Wire.begin();
+}
+
+void loop() {
+  int temperature = 0;
+  int humidity = 0;
+
+  // Attempt to read the temperature and humidity values from the DHT11 sensor.
+  int result = dht11.readTemperatureHumidity(temperature, humidity);
+
+  // Check the results of the readings.
+  // If the reading is successful, print the temperature and humidity values.
+  // If there are errors, print the appropriate error messages.
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.print(" °C\tHumidity: ");
+  Serial.print(humidity);
+  Serial.println(" %");
+
+  int sensorVal = analogRead(A0);
+  int percentageHumididy = map(sensorVal, wet, dry, 100, 0); 
+  Serial.print(percentageHumididy);
+  Serial.println("%");   
+   // send the data to the server
+  if (WiFi.status() == WL_CONNECTED) { //Check WiFi connection status
+
+    //set up http and wifi clients
+    WiFiClient wifiClient;
+    HTTPClient http;
+    // make object and connect to server
+    http.begin(wifiClient, "http://192.168.1.191:7287");
+
+
+    // add headers
+    http.addHeader("Content-Type", "html");
+    // send the data
+    int httpCode = http.POST("{data :" + String(sensorVal) + ", sensor : 0}"); 
+    //Send the request
+
+    http.end();   //Close connection
+ 
+  }
+  // reconnect if needed
+    unsigned long current_time = millis(); // number of milliseconds since the upload
+
+  // checking for WIFI connection
+  if ((WiFi.status() != WL_CONNECTED) && (current_time-previous_time >=3000)) {
+    Serial.print(millis());
+    Serial.println("Reconnecting to WIFI network");
+    WiFi.disconnect();
+    WiFi.reconnect();
+    previous_time = current_time;
+  }
+  delay(1000);    //Send a request every 30 seconds
+
+
+}
+`
