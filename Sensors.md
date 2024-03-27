@@ -48,6 +48,29 @@ The table itself, along with the script that allows it to stack the user input o
             }
         </script>
 ```
+Sensor names are now able to be saved to the backend from User inputted name from the website. 
+The creation of the objects for storing the sensor Name, ID, and the actual sensor are created in the controller (Sensor.cshtml.cs) below
+```
+    public class SensorsModel : PageModel
+    {
+        [BindProperty]
+        public string Name { get; set; } 
+        [BindProperty]
+        public string ID { get; set; }
+        [BindProperty]
+        public Sensor NewSen { get; set; }
+```
+The following code retrieves the name to store in the Sensor file.
+```
+        public void OnPost()
+        {
+            Name = Request.Form["sensorname"];
+            ID = Request.Form["ID"];
+            NewSen = new Sensor(Name);
+            NewSen.Save();
+        }
+```
+
 
 (Presently...)
 
