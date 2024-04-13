@@ -73,29 +73,42 @@ public class User
     public string PhoneNumber { get; set; }
     public string FriendlyName { get; set; }
 }
-public void AddUser(string phoneNumber, string friendlyName)
+public string AddUser(string phoneNumber, string friendlyName, NotificationsModel notifier)
 {
     // Check if the user already exists
-    var existingUser = Users.FirstOrDefault(u => u.PhoneNumber == phoneNumber);
+    var existingUser = NotificationsModel.Users.FirstOrDefault(u => u.PhoneNumber == phoneNumber);
 
     if (existingUser == null)
     {
         // If the user doesn't exist, add them to the list
-        Users.Add(new User
+        NotificationsModel.Users.Add(new User
         {
             PhoneNumber = phoneNumber,
             FriendlyName = friendlyName
         });
 
-        Console.WriteLine($"Added new user: {friendlyName} - {phoneNumber}");
+        existingUser = NotificationsModel.Users.FirstOrDefault(u => u.PhoneNumber == phoneNumber);
+
+        Console.WriteLine($"Added new user: {friendlyName} - {phoneNumber} - {existingUser}");
         var validationRequest = ValidationRequestResource.Create(
         friendlyName: friendlyName,
         phoneNumber: new Twilio.Types.PhoneNumber(phoneNumber) );
+        
+        
+        existingUser.sID = validationRequest.CallSid;
+        Console.WriteLine(existingUser.sID);
+
+
+        return validationRequest.ValidationCode;
     }
     else
     {
         Console.WriteLine($"User already exists: {existingUser.FriendlyName} - {existingUser.PhoneNumber}");
+        return "000000";
     }
+
+    
+
 }
 ```
 
