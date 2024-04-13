@@ -130,14 +130,13 @@ public void SendMessage(string inputMsg, string toPhoneNumber)
 }
 ```
 ### Notifications Interface ### 
-![notifications](https://github.com/JA338/405Wiki/assets/80926242/7678241e-6fe2-41a5-beb6-30fbc96becd8)
+![image](https://github.com/JA338/405Wiki/assets/80926242/27ed5d1e-f828-4345-90c4-4c69caf65790)
 
-* Sample code for Notifications GUI
 
+* Sample code for Notifications GUI:
+**Creating and Verifying a User**
 ```
-<body>
-    <h1>Notification System</h1>
-
+<div class="form-container">
     <form method="post">
         <h4>Add Users to Notification System</h4>
         <label for="userName">User Name:</label>
@@ -147,30 +146,48 @@ public void SendMessage(string inputMsg, string toPhoneNumber)
         <button type="submit" name="command" value="addUser">Add User</button>
     </form>
 
-    
-    @if (Model != null && Capstone2023.headers.Notification.Users != null)
-    {
-        <h2>Registered Users</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>User Name</th>
-                    <th>Phone Number</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var user in Capstone2023.headers.Notification.Users)
-                {
-                    <tr>
-                        <td>@user.FriendlyName</td>
-                        <td>@user.PhoneNumber</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    }
+    <form method="post" style="text-align: center;">
+        <h4 style="margin-bottom: 10px;">New User Verification Code</h4>
+        <br />
+        <br />
+        <div style="background-color: #4caf50; padding: 10px; border-radius: 64px;">
+            <p style="font-size: 48px; color: #fff;">@Notification.veriCode</p>
+        </div>
+    </form>
+</div>
 
-</body>
-</html>
+<hr />
+
+@if (Model != null)
+{
+    <h2>Registered Users</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>User Name</th>
+                <th>Phone Number</th>
+                <th style="width: 100px;"></th> 
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in NotificationsModel.Users)
+            {
+
+                @* @if (user.isVerified)
+                { *@
+                <tr>
+                    <td>@user.FriendlyName</td>
+                    <td>@user.PhoneNumber</td>
+                    <td style="text-align: center;">
+                        <form method="post">
+                            <input type="hidden" name="phoneNumber" value="@user.PhoneNumber" />
+                            <button type="submit" name="command" value="deleteUser" class="delete-button">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                //}
+            }
+        </tbody>
+    </table>
 ```
 
