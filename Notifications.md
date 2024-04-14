@@ -147,6 +147,7 @@ public void SendMessage(string inputMsg, string toPhoneNumber)
 
 
 * Sample code for Notifications GUI:
+* The code takes the input name and number and calls the addUser function, which creates a validation request with Twilio and generates a confirmation number that the user enters when they receive the phone call. 
 **Creating and Verifying a User**
 ```
 <div class="form-container">
