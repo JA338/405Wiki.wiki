@@ -1,10 +1,11 @@
-### Groups ### 
+# Groups # 
 
 ***
 
 * The grouping system is designed to contain all the controllers, notifications, sensors, settings, and triggers related to a given group, and make them easily manageable in terms of the IoT agriculture system.
 * Currently, a group is defined by it's custom name, sensors, controllers, and attached notification systems.
 
+## Backend Structure ##
 **Sample code for backend of groups structure**
 * Group class generates a new unique ID for the given group, checks against the list of registered devices within the system, then assigns those devices internally to the group.
 * The group class then generates a set of empty lists of given types Notification, Sensors, Triggers, and Controllers. It then calls the loadGroups() method from the JsonSerializer to deserialize the saved file identifiable by the Group's unique ID. 
@@ -57,165 +58,87 @@ public static Group CreateGroup(string name)
 
 ***
 
-# Interface #
+## Interface ##
 ![image](https://github.com/JA338/405Wiki/assets/80926242/d67f8ef8-71ba-4d15-bde1-8add4eef0b0d)
 
 
 
 **Sample code for frontend of groups structure**
-* The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
-* The interface includes two buttons and two drop-down menus, associated with creating a new group, adding a specific device type via a dropdown menu, adding a specific *literal* device within the network to the group, and actually confirming assigning that device to the group via the second button input.
+* > The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
+* The interface includes 3 form boxes and a table of the actual groups saved to the backend. The first form contains an input box and button for creating new groups, with its associated second having a drop down menu where you can select a group to delete. 
+*
 ```
-    @page
-@model Capstone2023.Pages.GroupsModel
-@using Capstone2023.headers
-@{
-    ViewData["Title"] = "Groups";
-}
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agricultural Monitoring System</title>
-
-    <style>
-        form {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            color: #333;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        input {
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 10px;
-            box-sizing: border-box;
-        }
-
-        button {
-            background-color: #4caf50;
-            color: #fff;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-            button:hover {
-                background-color: #45a049;
-            }
-
-        hr {
-            border: 1px solid #ddd;
-            margin: 20px 0;
-        }
-
-        h3 {
-            color: #333;
-        }
-
-        p {
-            margin-bottom: 8px;
-        }
-
-        h4 {
-            color: #333;
-        }
-        .form-container {
-            display: flex;
-            justify-content: space-between;
-        }
-
-            .form-container > form {
-                flex: 1;
-                margin-right: 20px;
-            }
-    </style>
-</head>
-<body>
-    <div class="form-container">
-        <form method="post">
-            <h2>Group Information</h2>
-            <label for="newGroupName">New Group Name:</label>
-            <input type="text" id="groupName" name="groupName">
-            <button type="submit" name="command" value="create" name=>Create New Group</button>
-        </form>
-
-        <form method="post">
-            <h4>Delete Group</h4>
-            <label for="selectedGroupToDelete">Select Group to Delete:</label>
-            <select id="groupName" name="groupName">
-                @foreach (var group in Group.Groups)
-                {
-                    <option value="@group.Name">@group.Name</option>
-                }
-            </select>
-            <button type="submit" name="command" value="delete">Delete Group</button>
-        </form>
-    </div>
-
-    <hr />
-
+ <div class="form-container">
     <form method="post">
-        <h4>Add Items to Group</h4>
-        <label for="selectedGroup">Select Group:</label>
-        <select id="groupName" name="groupName">
+        <h2>Group Information</h2>
+        <label for="newGroupName">New Group Name:</label>
+        <input type="text" id="groupName" name="groupName" class="half-input">
+        <button type="submit" name="command" value="create">Create New Group</button>
+    </form>
+    <form method="post">
+        <h4>Delete Group</h4>
+        <label for="selectedGroupToDelete">Select Group to Delete:</label>
+        <select id="groupName" name="groupName" class="large-select">
             @foreach (var group in Group.Groups)
             {
-                <option value="@group.ID">@group.Name</option>
+                <option value="@group.Name">@group.Name</option>
             }
         </select>
-        <label for="objectType">Select Object Type:</label>
-        <select id="objectType" name="objectType">
-            <option value="Sensor">Sensor</option>
-            <option value="Controller">Controller</option>
-            <option value="Notification">Notification</option>
-        </select>
+        <button type="submit" name="command" value="delete" class="deletebutton">Delete Group</button>
+    </form>
+</div>
+<div class="form-container"> 
+ <form method="post">
+     <div class="group-buttons-container">
+        <h2>Select Group</h2>
+        <br/>
+         @foreach (var group in Group.Groups)
+         {
+             <form method="post" style="display: inline;" class="compact-form">
+                 <button type="submit" name="groupName" value="@group.ID">@group.Name</button>
+             </form>
+         }
+     </div>
+ </form>
+ </div>
+<div class="form-container">
+    <form method="post">
+        <h4>Add Items to @GroupsModel.MyGroup.Name</h4>
         <label for="objectId">Select Object:</label>
         <select id="objectId" name="objectId">
-
+            @foreach (var sensor in Sensor.Sensors)
+            {
+                <option value="@sensor.ID">@sensor.Name</option>
+            }
+            @foreach (var controller in headers.Controller.Controllers)
+            {
+                <option value="@controller.ID">@controller.Name</option>
+            }
+            @foreach (var notification in headers.Notification.Notifications)
+            {
+                <option value="@notification.ID">@notification.Name</option>
+            }
         </select>
         <button type="submit" name="command" value="add">Add to Group</button>
     </form>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>ID</th>
-                <th>Sensors</th>
-                <th>Controllers</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var group in Group.Groups)
+    <form method="post">
+        <h4>Remove Items from @GroupsModel.MyGroup.Name</h4>
+        <label for="objectId">Select Object:</label>
+        <select id="objectId" name="objectId">
+            @foreach (var sensor in GroupsModel.MyGroup.Sensors)
             {
-                <tr>
-                    <td>@group.Name</td>
-                    <td>@group.ID</td>
-                    <td>
-                        <!-- Display sensors -->
-                    </td>
-                    <td>
-                        <!-- Display controllers -->
-                    </td>
-                </tr>
+                <option value="@sensor.ID">@sensor.Name</option>
             }
-        </tbody>
-    </table>
-</body>
-
-</html>
-
+            @foreach (var controller in GroupsModel.MyGroup.Controllers)
+            {
+                <option value="@controller.ID">@controller.Name</option>
+            }
+            @foreach (var notification in GroupsModel.MyGroup.Notifications)
+            {
+                <option value="@notification.ID">@notification.Name</option>
+            }
+        </select>
+        <button type="submit" name="command" value="remove">Remove from Group</button>
+    </form>
+</div>
 ```
