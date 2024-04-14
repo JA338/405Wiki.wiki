@@ -58,7 +58,7 @@ public static Group CreateGroup(string name)
 ***
 
 # Interface #
-![groupspage](https://github.com/JA338/405Wiki/assets/80926242/1688a1a3-6270-4b5b-b19c-337d8a7eb487)
+![image](https://github.com/JA338/405Wiki/assets/80926242/d67f8ef8-71ba-4d15-bde1-8add4eef0b0d)
 
 
 
