@@ -1,4 +1,4 @@
-### Notifications ### 
+# Notifications # 
 ***
 
 **Legal Requirements:**
@@ -63,7 +63,7 @@ public void ReceiveAlert(string alertType, string toPhoneNumber, string friendly
 ```
 
 ***
-**User Class & Control Methods**
+##User Class & Control Methods##
 * The User class is defined as a subclass to the Notification class, taking a 10 digit phone number and user name as input strings. 
 * The AddUser method checks to see if a user already exists within the system before creating a new user entry and allowing them to recieve notifications.
 
@@ -114,7 +114,7 @@ public string AddUser(string phoneNumber, string friendlyName, NotificationsMode
 ```
 
 ***
-
+## Verifying Users ##
 **Customized Methods for Sending Messages to Verified/Unverified Users**
 * Takes an input message and target phone number as a string, then checks to see if the target phone number is already registered to a user. If not, a new user is created under a generic identifier.
 * **NOTE: Sender phone number is intentionally obscured for privacy reasons.**
@@ -143,7 +143,7 @@ public void SendMessage(string inputMsg, string toPhoneNumber)
     Console.WriteLine($"Message SID: {twilioMessage.Sid}");
 }
 ```
-### Notifications Interface ### 
+## Notifications Interface ##
 ![image](https://github.com/JA338/405Wiki/assets/80926242/05b08384-30d4-43ee-bb60-cb601d4da77e)
 
 
