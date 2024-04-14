@@ -6,6 +6,7 @@
 
 ***
 
+## Messaging API ##
 **Sample code demonstrating basic messaging API**
 * Account id and authorization token are taken from your twilio account
 * Twilio’s rest api is required to be installed through scoop, which requires a special installation procedure.
