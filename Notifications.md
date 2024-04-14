@@ -143,7 +143,7 @@ public void SendMessage(string inputMsg, string toPhoneNumber)
 }
 ```
 ### Notifications Interface ### 
-![image](https://github.com/JA338/405Wiki/assets/80926242/27ed5d1e-f828-4345-90c4-4c69caf65790)
+![image](https://github.com/JA338/405Wiki/assets/80926242/05b08384-30d4-43ee-bb60-cb601d4da77e)
 
 
 * Sample code for Notifications GUI:
