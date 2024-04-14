@@ -64,9 +64,10 @@ public static Group CreateGroup(string name)
 
 
 **Sample code for frontend of groups structure**
-* > The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
-* The interface includes 3 form boxes and a table of the actual groups saved to the backend. The first form contains an input box and button for creating new groups, with its associated second having a drop down menu where you can select a group to delete. 
-*
+* The backend for the Grouping system is handled by the user via a GUI interface that displays the given groups and their associated information
+* The interface includes 3 form boxes and a table of the actual groups saved to the backend. 
+* >The first form contains an input box and button for creating new groups, with its associated second having a drop down menu where you can select a group to delete. 
+* > The second form contains a procedurally generated box of buttons allowing the user to select a specific group to modify. 
 ```
  <div class="form-container">
     <form method="post">
