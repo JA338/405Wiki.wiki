@@ -3,50 +3,44 @@
 The sensors page is designed to allow a user to type in a sensor name, sensor type, and group names if the sensor is a part of a group. The basic layout for the page is formed by this code block
 
 ```
-<head>
+    <head>
         <title>Sensors</title>
     </head>
     <body>
         <h1 id="titlename">Configure Sensors:</h1>
         <hr />
-        <form action="/Sensors.cshtml.cs" method ="get">
+        <form method="post">
             <label>
                 Sensor name:
             </label>
             @* This takes in the user input for storing*@
-            <input type="text" id="sensorname"/>
-            <label> Group name: </label>
-            <input type="text" id="groupname"/>
-            <label> Sensor type: </label>
-            <button onclick="addRow(sensorname,groupname);" type="button">Submit</button>
+            <input type="text" name="sensorname"/>
+            <label> Set Low Temp: </label>
+            <input type="number" name="lowValue" />
+            <label> Set High Temp: </label>
+            <input type="number" name="highValue" />
+            <label> Sensor Type: </label>
+            <select name="SensType">
+                <option value="Moisture">Moisture</option>
+            </select>
+            <button type="submit">Submit</button>
         </form>
+        <hr />
+</body>
 ``` 
-The table itself, along with the script that allows it to stack the user input onto the table were created using the code block
+The table has had an update as to how it is populated. It now uses what is stored in the sensors folder, along with the sensor that was just created by the user.
 
 ```
-       <hr />
-        <table id="senTable"  bgcolor="black">
-                <tr bgcolor="grey">
-                    <th>Sensor Name</th>
-                    <th>Group Number</th>
-                </tr>
-            <tr bgcolor="lightgrey" align="center"> 
-            </tr>
-        </table>
-        <script>
-            @* This function changes the default values in the table to what the user inputs*@
-            function addRow(sensor, group) {
-                let sensorname = sensor.value;
-                let groupname = group.value;
-                var table = document.getElementById("senTable");
-                var row = table.insertRow(1);
-                row.style.backgroundColor = "#D3D3D3"
-                var cell1 = row.insertCell(0);
-                var cell2 = row.insertCell(1);
-                cell1.innerHTML = sensorname;
-                cell2.innerHTML = groupname;
+    <table>
+        <th>Sensor Name</th>
+        <th>Sensor ID</th>
+        <th>Low Temp</th>
+        <th>High Temp</th>
+        @foreach (var sensor in Sensor.Sensors)
+            {
+        <partial name="_sensor" model="@sensor" />
             }
-        </script>
+    </table>
 ```
 Sensor names are now able to be saved to the backend from User inputted name from the website. 
 The creation of the objects for storing the sensor Name, ID, and the actual sensor are created in the controller (Sensor.cshtml.cs) below
@@ -60,7 +54,7 @@ The creation of the objects for storing the sensor Name, ID, and the actual sens
         [BindProperty]
         public Sensor NewSen { get; set; }
 ```
-The following code retrieves the name to store in the Sensor file.
+The following code retrieves the name to store in a new Sensor file.
 ```
         public void OnPost()
         {
